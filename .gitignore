@@ -1,0 +1,10 @@
+# third-party copyrighted PDFs (see papers/README.md for how to obtain)
+papers/*.pdf
+
+__pycache__/
+*.pyc
+.venv/
+
+# ad-hoc plot outputs from scripts (validation/ artifacts stay tracked)
+*.png
+!validation/*.png
