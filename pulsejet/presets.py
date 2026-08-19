@@ -255,6 +255,9 @@ def wave_j1(**opt):
     147.3 N / 88.2 Hz / TSFC 1.84, and inlet De 0.070→0.080 (inside
     the photo-estimate error) reaches 207.9 N / TSFC 1.60 — inside
     the claimed band.  Higher intensity flips to a ~175 Hz mode.
+    The combination sweep (scripts/j1_sweep.py, NOTES §7.3) maps a
+    connected in-band pocket along De 0.080-0.090 (up to ~213 N,
+    TSFC 1.58) with cliffs along exit size, q_boost and burn window.
     """
     opt.setdefault("valveless_model", "site")
     opt.setdefault("m_frac", 1.0)                 # valveless empirical class

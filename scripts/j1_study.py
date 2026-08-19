@@ -20,7 +20,8 @@ Each case is a single-core run (~2.5-3 min at dx=5 mm, 0.25 s);
 --jobs N runs N cases in parallel.  Reference results are tabulated
 in NOTES.md §7.1-7.2; headline: q_boost=2, τg=4 ms → 147.3 N at
 TSFC 1.84, and inlet De 0.070→0.080 → 207.9 N (inside the J-1's
-claimed 178-236 N band).
+claimed 178-236 N band).  The follow-up combination sweep around
+that point lives in scripts/j1_sweep.py (NOTES.md §7.3).
 """
 import argparse
 import math

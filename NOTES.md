@@ -578,3 +578,70 @@ US11867138B1.  At 300 mph the plenum over-pressurises the intake
 (p_min drops to 0.58, cycle degrades toward the high mode, TSFC
 doubles): σ needs to be scheduled with speed, which is presumably why
 the patent describes a *valved/adjustable* plenum.
+
+### 7.3 Combination sweep: the stable pocket around De=0.080
+
+The §7.2 one-at-a-time view left open whether the 207.9 N point is a
+lucky spike or part of a region.  `scripts/j1_sweep.py` crosses the
+four levers that mattered (93 cases, dx 5 mm, 0.25 s, ~25 min at 14
+cores): inlet De {0.065..0.085 step 0.005}, exit D {0.114, 0.128},
+q_boost {1.5, 2, 2.5}, τg {3, 4, 5 ms}, plus a De refinement
+{0.0825, 0.0875, 0.090} at the §7.1 point.  Every case is classified:
+fundamental (70-115 Hz; "BAND" if also 178-236 N), flipped (>140 Hz),
+or dead.  Outcome: 56 fundamental / 32 flipped / 5 in-band / 0 dead.
+
+**The claimed band is a connected pocket, not a point** — all in-band
+cells lie in {exit 0.114, q_boost=2, τg 3-4 ms, De ≥ 0.080}.  The De
+ridge at the §7.1 combustion point (b=2, τg=4 ms, exit 0.114):
+
+| De | f, Hz | F, N | TSFC | class |
+|---|---|---|---|---|
+| 0.065 | 90.2 | 80.6 | 2.19 | fundamental |
+| 0.070 (baseline) | 88.2 | 147.3 | 1.84 | fundamental |
+| 0.075 | 82.0 | 176.2 | 1.68 | fundamental |
+| **0.080** | **79.3** | **207.9** | **1.60** | **in band** |
+| 0.0825 | 80.7 | 196.5 | 1.61 | in band |
+| 0.085 | 83.4 | 171.5 | 1.56 | fundamental (local dip) |
+| 0.0875 | 80.1 | 205.9 | 1.59 | in band |
+| 0.090 | 80.1 | 212.6 | 1.58 | in band |
+
+The De gain saturates at ~210 N by De 0.0875-0.090 (TSFC settles at
+1.58); the dip at exactly 0.085 (−35 N, f up 3 Hz) shows ±20 N of
+timing-interference wiggle along the ridge.  The sweep's peak is
+215.6 N / TSFC 1.50 at De=0.085, τg=3 ms — and all 5 of its grid
+neighbours keep the fundamental, but two of them lose >80% of the
+thrust (De→0.080 at 3 ms: 40.9 N; b→1.5: 22.6 N), so the 4 ms column
+is the ridge to operate on.
+
+**Margins around the 207.9 N cell** (one grid step each way): mode is
+fairly robust — 6 of 7 neighbours hold the fundamental (only
+b→1.5 flips) — but performance is not: b→2.5 gives 102.9 N,
+τg→5 ms gives 115.3 N, exit→0.128 gives 28.4 N, τg→3 ms gives
+40.9 N.  Only the De direction keeps thrust (171-213 N).  So the
+§7.2 "razor-edged" verdict refines to: *anisotropic* — a wide, flat
+ridge along inlet size, cliffs along exit size, intensity and burn
+time.
+
+**Mode selection is non-monotonic in combustion intensity.**  §7.1
+found flips *above* the best point; the sweep shows b=1.5 at exit
+0.114 flips to ~165-180 Hz almost everywhere too — too little heat
+per cycle and the fundamental also loses to the parasitic mode.  The
+fundamental owns only a b≈2±0.25 window (De-dependent).
+
+**Exit size trades mode stability against amplitude.**  At exit 0.128
+(+12%) the b=1.5 rows hold the fundamental where 0.114 flips (the
+larger opening damps the higher mode), but at b≥2 the pressure ratio
+is dumped (p_max 1.2-1.5) and thrust collapses to 10-30 N — the same
+broadband-damping trade as the §7.2 resonator, made of duct area
+instead of a side branch.
+
+**Frequency caveat**: every in-band cell sits at 79-81 Hz vs the
+J-1's claimed ~100 Hz — in this model the thrust is bought with a
+deeper-breathing, lower-frequency cycle.  Matching 200 N *and*
+100 Hz simultaneously would need a different duct (shorter tail
+and/or faster combustion than τg=4 ms), which is the natural next
+question for the mixing-limited combustion closure.
+
+Recommended model operating point: **De 0.0875-0.090, exit 0.114,
+q_boost 2, τg 4 ms → 206-213 N, TSFC 1.58, f 80 Hz**, with
+first-neighbour mode stability in every direction except b→1.5.

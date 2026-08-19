@@ -31,6 +31,8 @@ evidence), verification status, and the closures chosen here.
       j1_study.py         Wave Engine J-1 studies: combustion intensity,
                           geometry, mode-control resonator, flight
                           (NOTES.md §7.1-7.2)
+      j1_sweep.py         J-1 combination sweep / stability map:
+                          De x exit x q_boost x burn window (NOTES.md §7.3)
       compare_site.py     side-by-side vs the authors' web implementation
     tests/test_basic.py   verification suite
     validation/           captured pulsejet-sim.com reference runs: exact
@@ -65,7 +67,12 @@ studies in `scripts/j1_study.py` (NOTES.md §7.1-7.2) show the claimed
 178-236 N is reached in the model with ~2× combustion intensity plus
 the upper end of the inlet-size uncertainty; they also reproduce the
 higher-mode instability targeted by Wave Engine's resonator patent
-US10473058 and the ram-plenum thrust recovery of US11867138.
+US10473058 and the ram-plenum thrust recovery of US11867138.  The
+93-case combination sweep in `scripts/j1_sweep.py` (NOTES.md §7.3)
+maps the surrounding stability region: the claimed-thrust cells form
+a connected pocket along the inlet-size axis (up to ~213 N at TSFC
+1.58) with cliffs along exit size, combustion intensity and burn
+window.
 
 Requires numpy (matplotlib optional for plots; cupy optional for GPU).
 
