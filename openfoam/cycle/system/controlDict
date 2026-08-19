@@ -1,0 +1,147 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2606                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+FoamFile
+{
+    version         2;
+    format          ascii;
+    class           dictionary;
+    object          controlDict;
+}
+
+application     rhoPimpleFoam;
+
+startFrom       latestTime;
+
+startTime       0;
+
+stopAt          endTime;
+
+endTime         0.3;
+
+deltaT          2e-06;
+
+adjustTimeStep  yes;
+
+maxCo           0.6;
+
+maxDeltaT       5e-06;
+
+writeControl    adjustableRunTime;
+
+writeInterval   0.05;
+
+purgeWrite      2;
+
+writeFormat     binary;
+
+writePrecision  8;
+
+timeFormat      general;
+
+timePrecision   8;
+
+runTimeModifiable false;
+
+functions
+{
+    probes
+    {
+        type            probes;
+        libs            ( sampling );
+        writeControl    timeStep;
+        writeInterval   4;
+        fields          ( p T );
+        probeLocations  ( ( 0.46 0.02 0 ) ( 0.15 0.01 0 ) ( 2.35 0.03 0 ) );
+    }
+    forcesFwd
+    {
+        type            forces;
+        libs            ( forces );
+        writeControl    timeStep;
+        writeInterval   10;
+        patches         ( ductWallFwd flangeIn );
+        p               p;
+        U               U;
+        rho             rho;
+        pRef            101325;
+        CofR            ( 0 0 0 );
+        log             false;
+    }
+    forcesBend
+    {
+        type            forces;
+        libs            ( forces );
+        writeControl    timeStep;
+        writeInterval   10;
+        patches         ( ductWallBend );
+        p               p;
+        U               U;
+        rho             rho;
+        pRef            101325;
+        CofR            ( 0 0 0 );
+        log             false;
+    }
+    forcesRet
+    {
+        type            forces;
+        libs            ( forces );
+        writeControl    timeStep;
+        writeInterval   10;
+        patches         ( ductWallRet flangeOut );
+        p               p;
+        U               U;
+        rho             rho;
+        pRef            101325;
+        CofR            ( 0 0 0 );
+        log             false;
+    }
+    forcesBaffles
+    {
+        type            forces;
+        libs            ( forces );
+        writeControl    timeStep;
+        writeInterval   10;
+        patches         ( baffleIn baffleOut );
+        p               p;
+        U               U;
+        rho             rho;
+        pRef            101325;
+        CofR            ( 0 0 0 );
+        log             false;
+    }
+    massIn
+    {
+        type            surfaceFieldValue;
+        libs            ( fieldFunctionObjects );
+        regionType      patch;
+        name            farfieldIn;
+        operation       sum;
+        fields          ( phi );
+        writeFields     false;
+        writeControl    timeStep;
+        writeInterval   10;
+        log             false;
+    }
+    massOut
+    {
+        type            surfaceFieldValue;
+        libs            ( fieldFunctionObjects );
+        regionType      patch;
+        name            farfieldOut;
+        operation       sum;
+        fields          ( phi );
+        writeFields     false;
+        writeControl    timeStep;
+        writeInterval   10;
+        log             false;
+    }
+}
+
+
+// ************************************************************************* //

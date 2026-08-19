@@ -8,3 +8,14 @@ __pycache__/
 # ad-hoc plot outputs from scripts (validation/ artifacts stay tracked)
 *.png
 !validation/*.png
+
+# OpenFOAM run products (openfoam/README.md)
+openfoam/**/log.*
+openfoam/**/postProcessing/
+openfoam/**/dynamicCode/
+openfoam/**/processor*/
+openfoam/**/constant/polyMesh/
+openfoam/ringdown/0/
+openfoam/cycle/0/
+openfoam/cycle/constant/fvOptions
+openfoam/q_profile.json

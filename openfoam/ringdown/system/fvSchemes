@@ -1,0 +1,20 @@
+FoamFile { version 2.0; format ascii; class dictionary; object fvSchemes; }
+
+// Euler + bounded convection: the sharp initial pulse overshoots with
+// backward/linearUpwind (negative-T crash at the aperture lip).  At
+// dt = 6 us vs a 18 ms period the first-order phase/damping error is
+// negligible for the mode frequencies compared here.
+ddtSchemes      { default Euler; }
+gradSchemes     { default Gauss linear; }
+divSchemes
+{
+    default         none;
+    div(phi,U)      Gauss limitedLinearV 1;
+    div(phi,e)      Gauss limitedLinear 1;
+    div(phi,K)      Gauss limitedLinear 1;
+    div(phiv,p)     Gauss limitedLinear 1;
+    div(((rho*nuEff)*dev2(T(grad(U))))) Gauss linear;
+}
+laplacianSchemes { default Gauss linear corrected; }
+interpolationSchemes { default linear; }
+snGradSchemes   { default corrected; }

@@ -645,3 +645,48 @@ question for the mixing-limited combustion closure.
 Recommended model operating point: **De 0.0875-0.090, exit 0.114,
 q_boost 2, τg 4 ms → 206-213 N, TSFC 1.58, f 80 Hz**, with
 first-neighbour mode stability in every direction except b→1.5.
+
+### 7.4 OpenFOAM cross-check (axisymmetric CFD, `openfoam/`)
+
+Are the §7.3 numbers feasible under more rigorous modelling?  Staged
+protocol against OpenFOAM v2606 (rhoPimpleFoam, 4° axisymmetric
+wedge, ~10k cells, the unwrapped duct radiating into plenums at both
+apertures so end effects/jets EMERGE instead of being closures; mesh
+generated from the `wave_j1()` preset itself by `openfoam/genmesh.py`).
+
+**Stage 1 — cold acoustic ring-down** (`openfoam/ringdown`,
+`compare_ringdown.py`): +5 kPa chamber pulse, chamber-probe spectra,
+quasi-1D run inert (q_mass=0) with the same pulse.  Result:
+
+| mode | quasi-1D, Hz | OpenFOAM, Hz | Δ |
+|---|---|---|---|
+| 1 | 55.5 | 52.8 | +5.1% |
+| 2 | 94.6 | 89.2 | +6.1% |
+| 3 (the "flip" mode) | 159.5 | 147.7 | +8.0% |
+| 4 | 226.0 | 210.8 | +7.2% |
+| 5 | 289.6 | 270.4 | +7.1% |
+
+The non-harmonic mode ladder matches structurally (spacing ratios
+1:1.70:2.87:4.07 vs 1:1.69:2.80:3.99 — the resonator-stack physics
+of the quasi-1D model is right), but every mode sits **5-8% high**:
+the 2-D duct is acoustically slower than the 0.65·De/0.5·D_exit
+end-correction closure + 1-D area-change treatment assumes.  Note
+the sign: the quasi-1D end corrections are already LARGER than
+flanged-piston theory, so the residual is genuinely
+multidimensional (added inertance at the cone/steps), not a bad end
+correction.  Implication: quasi-1D frequencies for this engine
+family carry a systematic +5-8%; the §7.3 in-band pocket's 79-81 Hz
+maps to ~74-76 Hz under CFD acoustics — further from, not closer
+to, the J-1's claimed ~100 Hz.
+
+**Stage 2 — prescribed-heat cycling engine** (`openfoam/cycle`,
+`extract_heat.py` → `gen_heat_fvoptions.py`, `analyze_cycle.py`):
+the De=0.080/q_boost=2/τg=4 ms limit cycle's phase-averaged heat
+release (412.5 kW mean, 5.2 kJ/cycle) replayed as a volumetric
+chamber source in CFD (JANAF air, kOmegaSST, Tw=900 K), run twice —
+forced at the quasi-1D 79.26 Hz (strict same-input) and at the
+ring-down-corrected 74.75 Hz (resonance-matched, mean power held).
+Wall forces integrated per assembly and fold-mapped
+(F = Fx_fwd − Fx_ret, U-bend reported as an uncertainty band) give
+the CFD-truth thrust that adjudicates the jet vs conservative-CV
+bookkeeping (§7).  [results follow]

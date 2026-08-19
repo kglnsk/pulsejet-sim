@@ -1,0 +1,23 @@
+FoamFile { version 2.0; format ascii; class volScalarField; object k; }
+
+dimensions      [0 2 -2 0 0 0 0];
+internalField   uniform 1e-3;
+
+boundaryField
+{
+    "(ductWall.*|flange.*|baffle.*)"
+    {
+        type            kqRWallFunction;
+        value           uniform 1e-3;
+    }
+    "(farfieldIn|farfieldOut)"
+    {
+        type            inletOutlet;
+        inletValue      uniform 1e-3;
+        value           uniform 1e-3;
+    }
+    "wedge(Front|Back)"
+    {
+        type            wedge;
+    }
+}

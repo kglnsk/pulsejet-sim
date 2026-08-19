@@ -1,0 +1,14 @@
+FoamFile { version 2.0; format ascii; class dictionary; object setFieldsDict; }
+
+// +5 kPa cold pulse in the chamber zone (the quasi-1D wide mask,
+// A > 0.6 A_max: x in [0.29, 0.655] in the physical frame)
+defaultFieldValues ( volScalarFieldValue p 101325 );
+
+regions
+(
+    boxToCell
+    {
+        box (0.29 -1 -1) (0.655 1 1);
+        fieldValues ( volScalarFieldValue p 106325 );
+    }
+);

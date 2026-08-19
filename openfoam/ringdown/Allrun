@@ -1,0 +1,15 @@
+#!/bin/sh
+# Stage-1 cold ring-down (NOTES.md §7.4).  Regenerate the mesh with
+#   python3 ../genmesh.py . [--De ...]   before running if needed.
+cd "$(dirname "$0")" || exit 1
+. /usr/lib/openfoam/openfoam2606/etc/bashrc
+
+rm -rf 0 processor* postProcessing log.*
+cp -r 0.orig 0
+blockMesh > log.blockMesh 2>&1 || { echo blockMesh FAILED; exit 1; }
+checkMesh > log.checkMesh 2>&1
+setFields > log.setFields 2>&1 || { echo setFields FAILED; exit 1; }
+decomposePar > log.decomposePar 2>&1 || { echo decomposePar FAILED; exit 1; }
+mpirun -np 6 rhoPimpleFoam -parallel > log.rhoPimpleFoam 2>&1
+echo "exit code $?"
+tail -20 log.rhoPimpleFoam
